@@ -12,7 +12,10 @@ const ContactUs = () => {
 
         const formData = new FormData(event.target);
 
-        formData.append("access_key", "c1e1a0fd-443c-4d87-8c24-78177ff2a08e");
+        formData.append(
+            "access_key",
+            import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+        );
 
         try {
             const response = await fetch("https://api.web3forms.com/submit", {
@@ -37,19 +40,19 @@ const ContactUs = () => {
 
     return (
         <motion.div
-        initial='hidden'
-        whileInView='visible'
-        viewport={{once: true}}
-        transition={{staggerChildren: 0.2}}
-        id='contact-us' className='flex flex-col items-center gap-7 px-4 sm:px-12 lg:px-24 xl:px-40 pt-30 text-gray-700 dark:text-white'>
+            initial='hidden'
+            whileInView='visible'
+            viewport={{ once: true }}
+            transition={{ staggerChildren: 0.2 }}
+            id='contact-us' className='flex flex-col items-center gap-7 px-4 sm:px-12 lg:px-24 xl:px-40 pt-30 text-gray-700 dark:text-white'>
             <Title title='Reach out to us' desc='From strategy to execution, we craft digital solutions that move your business forward.' />
 
             <motion.form
-            initial={{opacity: 0, y: 30}}
-            whileInView={{opacity: 1, y: 0}}
-            transition={{duration: 0.5, delay: 0.4}}
-            viewport={{once: true}}
-            onSubmit={onSubmit} className='grid sm:grid-cols-2 gap-3 sm:gap-5 max-w-2xl w-full'>
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                viewport={{ once: true }}
+                onSubmit={onSubmit} className='grid sm:grid-cols-2 gap-3 sm:gap-5 max-w-2xl w-full'>
 
                 <div>
                     <p className='mb-2 text-sm font-medium'>Your name</p>
